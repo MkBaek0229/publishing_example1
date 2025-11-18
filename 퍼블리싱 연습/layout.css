@@ -1,0 +1,139 @@
+@import url("reset.css");
+/* 공통 레이아웃 CSS 스타일 가이드 */
+:root {
+  /* 색상 */
+  --color-primary: #3b82f6;
+  --color-secondary: #8b5cf6;
+  --color-text: #1f2937;
+  --color-bg: #ffffff;
+  --color-border: #e5e7eb;
+
+  /* 간격 */
+  --spacing-xs: 0.25rem; /* 4px */
+  --spacing-sm: 0.5rem; /* 8px */
+  --spacing-md: 1rem; /* 16px */
+  --spacing-lg: 1.5rem; /* 24px */
+  --spacing-xl: 2rem; /* 32px */
+
+  /* 폰트 크기 */
+  --font-xs: 0.75rem; /* 12px */
+  --font-sm: 0.875rem; /* 14px */
+  --font-base: 1rem; /* 16px */
+  --font-lg: 1.125rem; /* 18px */
+  --font-xl: 1.25rem; /* 20px */
+  --font-2xl: 1.5rem; /* 24px */
+  --font-3xl: 1.875rem; /* 30px */
+  --font-4xl: 2.25rem; /* 36px */
+
+  /* 기타 */
+  --border-radius: 0.5rem;
+  --box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --transition: 0.3s ease;
+}
+
+/* 기본 스타일 */
+html {
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR",
+    sans-serif;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.6;
+}
+
+/* 컨테이너 */
+.container {
+  max-width: 1400px;
+  margin: 10px auto;
+  padding-right: var(--spacing-lg);
+  padding-left: var(--spacing-lg);
+  width: 100%;
+}
+
+/* 헤더 */
+.header {
+  height: 4rem;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--box-shadow);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.header-logo {
+  font-size: var(--font-3xl);
+  font-weight: 700;
+  color: var(--color-primary);
+  text-indent: -9999px;
+  background: url("#") no-repeat center;
+  margin-right: var(--spacing-md);
+}
+
+.header-aside {
+  display: flex;
+  gap: 20px;
+}
+.header-nav {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: center;
+}
+
+.header-nav a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-size: var(--font-xl);
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.header-nav a:hover {
+  color: var(--color-primary);
+}
+
+/* 메인 */
+.main {
+  min-height: calc(100vh - 8rem);
+  padding: var(--spacing-xl) 0;
+}
+
+/* 푸터 */
+.footer {
+  background-color: #f9fafb;
+  border-top: 1px solid var(--color-border);
+  padding: var(--spacing-xl) 0;
+  text-align: center;
+  color: #6b7280;
+  font-size: var(--font-sm);
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  .container {
+    padding-right: var(--spacing-md);
+    padding-left: var(--spacing-md);
+  }
+
+  .header-nav {
+    gap: var(--spacing-md);
+  }
+}
